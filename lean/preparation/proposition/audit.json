@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty graph and the singleton graph are included.",
+      "clause": "graph-domain",
+      "conclusion": "Every such graph is represented up to relabeling by a graph on Fin n. Relabeling permutes matrix rows and columns together, coalition sets and vertex payoffs.",
+      "definitions": "SimpleGraph has symmetric and irreflexive adjacency. Fin n lists the vertices.",
+      "dependencies": "Mathlib SimpleGraph and finite vertex types.",
+      "hypotheses": "The graphs are finite, simple, undirected and loopless.",
+      "nonvacuity": "The domain includes edgeless and nonempty graphs, including K_{2,50}.",
+      "quantifiers": "Every finite size and every simple graph on that size.",
+      "scope_and_credit": "Arizmendi and Arizmendi, §2.1, p. 2, and Conjecture 3.10, p. 8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty coalition has worth zero. The grand coalition induces a relabeling of the whole graph.",
+      "clause": "coalition-worth",
+      "conclusion": "The worth is computed from H, the graph induced by S.",
+      "definitions": "The induced graph has vertex set S and all edges of G with both endpoints in S.",
+      "dependencies": "Mathlib SimpleGraph.induce and the finite subtype of S.",
+      "hypotheses": "S is represented by a Finset of vertices of the graph.",
+      "nonvacuity": "A coalition consisting of the two ends of an edge induces K2 and has worth two.",
+      "quantifiers": "Every vertex subset of a fixed graph is a coalition.",
+      "scope_and_credit": "Definition 3.1, p. 5, sets w(S) = E(I(S)) for each subset S of V. Here I(S) is exactly the induced graph defined in Section 2.1, with vertex set S and every edge internal to S.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated eigenvalues contribute repeatedly. The sum is zero on the empty index set.",
+      "clause": "adjacency-energy",
+      "conclusion": "The energy is the uncentered sum of the absolute eigenvalues.",
+      "definitions": "The real symmetric adjacency matrix is Hermitian. Its indexed eigenvalue list gives the spectrum with multiplicities by the spectral theorem.",
+      "dependencies": "Mathlib Matrix.Spectrum and SimpleGraph.isHermitian_adjMatrix.",
+      "hypotheses": "The matrix is the adjacency matrix of the induced simple undirected graph.",
+      "nonvacuity": "The adjacency eigenvalues of K2 are 1 and −1, giving energy two.",
+      "quantifiers": "Each indexed eigenvalue of the real adjacency matrix of H contributes one term.",
+      "scope_and_credit": "§§2.1–2.2, p. 2, and Definition 3.1, p. 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty and largest predecessor coalitions are included. The factorial of zero is one.",
+      "clause": "shapley-allocation",
+      "conclusion": "The weights and the order of the marginal difference match the paper's displayed Shapley formula.",
+      "definitions": "Each term multiplies the marginal worth by |S|!(n−|S|−1)!/n!, with real division.",
+      "dependencies": "Finset.powerset, Nat.factorial and real-valued worth.",
+      "hypotheses": "A predecessor coalition omits i, so its cardinality is at most n−1.",
+      "nonvacuity": "For each existing vertex the predecessor powerset contains the empty coalition and the denominator n! is positive.",
+      "quantifiers": "For each vertex i the sum covers every subset of the other vertices exactly once.",
+      "scope_and_credit": "Section 2.4, p. 4, sums the marginal contribution of i over all subsets of the other players, with coefficient |S|!(n−|S|−1)!/n!. Conjecture 3.10 applies this allocation to the worth from Definition 3.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singleton coalitions imply individual rationality. The empty coalition gives 0 ≤ 0.",
+      "clause": "core-conditions",
+      "conclusion": "All coalitions receive at least their worth and the total allocation equals the worth of the grand coalition.",
+      "definitions": "Coalition payoff is the sum of the individual payoffs of its members.",
+      "dependencies": "Finite real sums, the induced graph worth and the Shapley allocation.",
+      "hypotheses": "The fixed vector is the Shapley allocation of the coalition worth function of the graph.",
+      "nonvacuity": "The conjecture imposes the full system of core constraints on a specified payoff vector.",
+      "quantifiers": "For each graph the inequality holds for every coalition, with one additional equality for the grand coalition.",
+      "scope_and_credit": "Definition 2.7, p. 4, and Conjecture 3.10, §3.2, p. 8. Theorem 3.6 establishes core membership for the vertex-energy vector. Example 5.3 confirms Shapley core membership for P3.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c3f3005bd5ada926ae7ec4694909a80e573fb5df455261df45fef11de0f290ce",
+  "repository": "lean4human/L4H-20261208-132559-9043-ArizmendiGraphEnergyShapleyCore",
+  "reviewer_operation": "site-review-mp18kHBdpLI5vOZ2MiOrWmOyiyhYqJR0DM9RZZeUjRg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The bilingual publication text preserves the domain, worth, Shapley formula and two core constraints of Conjecture 3.10 in the fixed arXiv version. Every finite graph can be labeled by Fin n. Under relabeling a coalition's adjacency matrix is conjugated by a permutation matrix and the Shapley predecessor sums and coalition sums correspond bijectively. The formal worth counts the absolute adjacency spectrum of the induced subgraph, the natural factorial argument has the source value on predecessor coalitions, and the core predicate contains both the complete family of lower bounds and efficiency. The v1 and v2 preprints credit Gerardo Arizmendi and Octavio Arizmendi and state the same conjecture.",
+  "source_digest": "2235d88841f6ae53508188eef742c82261e5a15a59669d65f580e9caa4cc0243",
+  "target_id": "proposition"
+}

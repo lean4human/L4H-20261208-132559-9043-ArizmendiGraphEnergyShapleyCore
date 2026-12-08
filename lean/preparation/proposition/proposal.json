@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "any finite simple undirected graph",
+      "id": "graph-domain",
+      "lean_fragment": "∀ (n : ℕ) (G : SimpleGraph (Fin n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the energy of the induced subgraph",
+      "id": "coalition-worth",
+      "lean_fragment": "let H := G.induce (S : Set V)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "count its eigenvalues with multiplicity",
+      "id": "adjacency-energy",
+      "lean_fragment": "∑ j, |(H.isHermitian_adjMatrix ℝ).eigenvalues j|",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "its Shapley payoff is given by",
+      "id": "shapley-allocation",
+      "lean_fragment": "∑ S ∈ (Finset.univ.erase i).powerset,\n    ((Nat.factorial S.card : ℝ) *\n      (Nat.factorial (Fintype.card V - S.card - 1) : ℝ) /\n      (Nat.factorial (Fintype.card V) : ℝ)) * (w (insert i S) - w S)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "this payoff vector lies in the core of the energy game for every such graph",
+      "id": "core-conditions",
+      "lean_fragment": "(∀ S : Finset V, w S ≤ ∑ i ∈ S, x i) ∧\n    (∑ i, x i) = w Finset.univ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9b3209b6813b5b49aaa4af5bd07d02691a4c9a3d",
+  "reading": {
+    "en": {
+      "contribution": "Conjecture 3.10 asks whether the Shapley allocation satisfies every coalition lower bound and allocates exactly the total graph energy.",
+      "credit": "Gerardo Arizmendi and Octavio Arizmendi posed the conjecture in arXiv:2012.14114v1 (28 December 2020), p. 8, and retained it in v2, §3.2, Conjecture 3.10, p. 8. Theorem 3.6 and Example 5.3 give context for core membership. TrureTuring contributors formalized the refutation at commit 6c7958c1a9364a81a5d84f1ec67bd3484a2915ea.",
+      "motivation": "The graph energy game asks how to distribute adjacency energy among vertices while honoring what each coalition can obtain by itself.",
+      "statement": "Let \\(G=(V,E)\\) be any finite simple undirected graph and put \\(n=|V|\\). For a graph \\(H\\), let \\(A(H)\\) be its adjacency matrix and count its eigenvalues with multiplicity. The worth of a coalition \\(S\\subseteq V\\) is the energy of the induced subgraph \\(G[S]\\).\n\\[\n\\mathcal E(H)=\\sum_{j=1}^{|V(H)|}|\\lambda_j(A(H))|,\\qquad w_G(S)=\\mathcal E(G[S]).\n\\]\nFor each vertex \\(i\\in V\\), its Shapley payoff is given by\n\\[\n\\phi_i(w_G)=\\sum_{S\\subseteq V\\setminus\\{i\\}}\\frac{|S|!\\,(n-|S|-1)!}{n!}\\bigl(w_G(S\\cup\\{i\\})-w_G(S)\\bigr).\n\\]\nThe conjecture asserts that this payoff vector lies in the core of the energy game for every such graph. Equivalently,\n\\[\n\\sum_{i\\in T}\\phi_i(w_G)\\ge w_G(T)\\quad\\text{for every }T\\subseteq V,\\qquad\\sum_{i\\in V}\\phi_i(w_G)=w_G(V).\n\\]",
+      "title": "Arizmendi–Arizmendi Conjecture 3.10 on the Shapley value in the core of graph energy games"
+    },
+    "zh": {
+      "contribution": "猜想 3.10 询问沙普利分配能否对每个有限无向简单图同时满足全部联盟收益下界和总收益等式。",
+      "credit": "Gerardo Arizmendi 与 Octavio Arizmendi 在 arXiv:2012.14114v1（2020 年 12 月 28 日）第 8 页提出猜想，v2 第 3.2 节第 8 页保留为猜想 3.10。原文定理 3.6 与例 5.3 给出相关核成员结果。TrureTuring 贡献者在固定提交 6c7958c1a9364a81a5d84f1ec67bd3484a2915ea 形式化了否证。",
+      "motivation": "图能量博弈把邻接谱能量分配给顶点，并要求每个联盟至少得到其诱导子图的能量。",
+      "statement": "设 \\(G=(V,E)\\) 为任意有限无向简单图，令 \\(n=|V|\\)。对图 \\(H\\)，记 \\(A(H)\\) 为其邻接矩阵，特征值按重数计。联盟 \\(S\\subseteq V\\) 的收益定义为诱导子图 \\(G[S]\\) 的能量。\n\\[\n\\mathcal E(H)=\\sum_{j=1}^{|V(H)|}|\\lambda_j(A(H))|,\\qquad w_G(S)=\\mathcal E(G[S]).\n\\]\n对每个顶点 \\(i\\in V\\)，其沙普利收益为\n\\[\n\\phi_i(w_G)=\\sum_{S\\subseteq V\\setminus\\{i\\}}\\frac{|S|!\\,(n-|S|-1)!}{n!}\\bigl(w_G(S\\cup\\{i\\})-w_G(S)\\bigr).\n\\]\n猜想断言，对每个这样的图，所得收益向量均属于图能量博弈的核，即\n\\[\n\\sum_{i\\in T}\\phi_i(w_G)\\ge w_G(T)\\quad\\text{对每个 }T\\subseteq V,\\qquad\\sum_{i\\in V}\\phi_i(w_G)=w_G(V).\n\\]",
+      "title": "Arizmendi–Arizmendi 猜想 3.10：图能量博弈的沙普利值属于核"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-132559-9043-ArizmendiGraphEnergyShapleyCore",
+  "review_scope": {
+    "boundary_cases": "The target includes the empty graph and all coalitions, including empty, singleton and grand coalitions. In each Shapley term the natural subtraction agrees with ordinary subtraction because i is outside S.",
+    "correspondence": {
+      "conclusion": "The Shapley vector satisfies every coalition lower bound and the grand coalition equality.",
+      "correspondence": "Induced adjacency spectra and coalition sums are invariant under relabeling. The powerset of vertices other than i preserves the formula, all real weights and every predecessor coalition. The universal proposition uses the resulting vector in both conjuncts of the core definition.",
+      "definitions": "Sections 2.1 and 2.2 give finite simple undirected graphs and adjacency energy with multiplicity. Definition 3.1 uses the induced graph for each coalition. Section 2.4 gives the Shapley formula and Definition 2.7 gives the core.",
+      "hypotheses": "Every finite simple undirected graph is allowed. Fin n represents each finite vertex set by relabeling.",
+      "reviewer": "site-review-mp18kHBdpLI5vOZ2MiOrWmOyiyhYqJR0DM9RZZeUjRg",
+      "scope": "The target is the original universal conjecture for ordinary adjacency energy. Example 3.9 concerns the equality of vertex energy and Shapley allocation. Conjecture 4.6 concerns Schatten extrema over trees.",
+      "source_statement": "Gerardo Arizmendi and Octavio Arizmendi, The Graph Energy Game, arXiv:2012.14114v2, §3.2, Conjecture 3.10, p. 8. “For the energy game, the Shapley value is in the core.”"
+    },
+    "dependencies": "The frozen target uses Mathlib's Hermitian adjacency spectrum, finite sums and finite subsets. The paper supplies §§2.1–2.2, §2.4 and Definition 3.1.",
+    "domains": "Natural vertex counts, finite simple undirected graphs, finite vertex subsets and real payoffs.",
+    "nonvacuity": "The domain includes complete bipartite graphs and the conjecture prescribes a specific allocation. The upstream K_{2,50} counterexample violates the core requirements.",
+    "preparer": "site-publication-9b3209b6813b5b49aaa4af5bd07d02691a4c9a3d",
+    "reviewer": "site-review-mp18kHBdpLI5vOZ2MiOrWmOyiyhYqJR0DM9RZZeUjRg",
+    "source_sha256": "2235d88841f6ae53508188eef742c82261e5a15a59669d65f580e9caa4cc0243",
+    "target_digest": "bebbc9cfb49161bfaee5312356b7e9224fcfab45ea3f2b270d7d851524735735"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gerardo Arizmendi",
+      "Octavio Arizmendi"
+    ],
+    "locator": "arXiv:2012.14114v2, §3.2, Conjecture 3.10, p. 8. The graph domain and energy are in §§2.1–2.2, p. 2, the core and Shapley formula are in §2.4, p. 4, and the game is in Definition 3.1, p. 5.",
+    "path": "README.md",
+    "prior_credit": "Gerardo Arizmendi and Octavio Arizmendi posed the conjecture in arXiv v1 (28 December 2020), p. 8, and retained it in v2. Example 3.9 computes the Shapley allocation for the three-vertex path, and Example 5.3 gives its core membership. The TrureTuring contributors formally refuted the universal conjecture using the complete bipartite graph K_{2,50} at commit 6c7958c1a9364a81a5d84f1ec67bd3484a2915ea.",
+    "revision": "9b3209b6813b5b49aaa4af5bd07d02691a4c9a3d",
+    "sha256": "2235d88841f6ae53508188eef742c82261e5a15a59669d65f580e9caa4cc0243"
+  },
+  "source_digest": "2235d88841f6ae53508188eef742c82261e5a15a59669d65f580e9caa4cc0243",
+  "sources": {
+    "README.md": {
+      "sha256": "2235d88841f6ae53508188eef742c82261e5a15a59669d65f580e9caa4cc0243"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Spectrum\nimport Mathlib.Combinatorics.SimpleGraph.LapMatrix\n\nopen scoped BigOperators\n\n/-- The energy of the subgraph induced by a coalition, with eigenvalues counted\nwith multiplicity. -/\nnoncomputable def ArizmendiEnergyGame.worth {V : Type} [Fintype V]\n    (G : SimpleGraph V) (S : Finset V) : ℝ := by\n  classical\n  let H := G.induce (S : Set V)\n  exact ∑ j, |(H.isHermitian_adjMatrix ℝ).eigenvalues j|\n\n/-- The Shapley payoff, summing over every predecessor coalition of the player. -/\nnoncomputable def ArizmendiEnergyGame.shapley {V : Type} [Fintype V] [DecidableEq V]\n    (w : Finset V → ℝ) (i : V) : ℝ :=\n  ∑ S ∈ (Finset.univ.erase i).powerset,\n    ((Nat.factorial S.card : ℝ) *\n      (Nat.factorial (Fintype.card V - S.card - 1) : ℝ) /\n      (Nat.factorial (Fintype.card V) : ℝ)) * (w (insert i S) - w S)\n\n/-- Every coalition receives at least its worth and the total payoff equals\nthe worth of the grand coalition. -/\ndef ArizmendiEnergyGame.InCore {V : Type} [Fintype V]\n    (w : Finset V → ℝ) (x : V → ℝ) : Prop :=\n  (∀ S : Finset V, w S ≤ ∑ i ∈ S, x i) ∧\n    (∑ i, x i) = w Finset.univ\n\n/-- Arizmendi–Arizmendi, arXiv:2012.14114v2, Conjecture 3.10. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)),\n    ArizmendiEnergyGame.InCore (ArizmendiEnergyGame.worth G)\n      (ArizmendiEnergyGame.shapley (ArizmendiEnergyGame.worth G))\n",
+    "state": "preparing",
+    "target_digest": "bebbc9cfb49161bfaee5312356b7e9224fcfab45ea3f2b270d7d851524735735"
+  },
+  "target_id": "proposition"
+}

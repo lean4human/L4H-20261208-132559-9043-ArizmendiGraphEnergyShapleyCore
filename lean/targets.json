@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-132559-9043-ArizmendiGraphEnergyShapleyCore",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(G=(V,E)\\) be any finite simple undirected graph and put \\(n=|V|\\). For a graph \\(H\\), let \\(A(H)\\) be its adjacency matrix and count its eigenvalues with multiplicity. The worth of a coalition \\(S\\subseteq V\\) is the energy of the induced subgraph \\(G[S]\\).\n\\[\n\\mathcal E(H)=\\sum_{j=1}^{|V(H)|}|\\lambda_j(A(H))|,\\qquad w_G(S)=\\mathcal E(G[S]).\n\\]\nFor each vertex \\(i\\in V\\), its Shapley payoff is given by\n\\[\n\\phi_i(w_G)=\\sum_{S\\subseteq V\\setminus\\{i\\}}\\frac{|S|!\\,(n-|S|-1)!}{n!}\\bigl(w_G(S\\cup\\{i\\})-w_G(S)\\bigr).\n\\]\nThe conjecture asserts that this payoff vector lies in the core of the energy game for every such graph. Equivalently,\n\\[\n\\sum_{i\\in T}\\phi_i(w_G)\\ge w_G(T)\\quad\\text{for every }T\\subseteq V,\\qquad\\sum_{i\\in V}\\phi_i(w_G)=w_G(V).\n\\]",
+          "title": "Arizmendi–Arizmendi Conjecture 3.10 on the Shapley value in the core of graph energy games",
+          "value": "This asks whether the Shapley rule for dividing graph energy gives every group of vertices at least the energy it could obtain on its own while allocating the total graph energy. The question concerns all finite graph energy games, whose cores are nonempty by Theorem 3.6."
+        },
+        "zh": {
+          "statement": "设 \\(G=(V,E)\\) 为任意有限无向简单图，令 \\(n=|V|\\)。对图 \\(H\\)，记 \\(A(H)\\) 为其邻接矩阵，特征值按重数计。联盟 \\(S\\subseteq V\\) 的收益定义为诱导子图 \\(G[S]\\) 的能量。\n\\[\n\\mathcal E(H)=\\sum_{j=1}^{|V(H)|}|\\lambda_j(A(H))|,\\qquad w_G(S)=\\mathcal E(G[S]).\n\\]\n对每个顶点 \\(i\\in V\\)，其沙普利收益为\n\\[\n\\phi_i(w_G)=\\sum_{S\\subseteq V\\setminus\\{i\\}}\\frac{|S|!\\,(n-|S|-1)!}{n!}\\bigl(w_G(S\\cup\\{i\\})-w_G(S)\\bigr).\n\\]\n猜想断言，对每个这样的图，所得收益向量均属于图能量博弈的核，即\n\\[\n\\sum_{i\\in T}\\phi_i(w_G)\\ge w_G(T)\\quad\\text{对每个 }T\\subseteq V,\\qquad\\sum_{i\\in V}\\phi_i(w_G)=w_G(V).\n\\]",
+          "title": "Arizmendi–Arizmendi 猜想 3.10：图能量博弈的沙普利值属于核",
+          "value": "该猜想问，按沙普利规则分配图能量时，能否在恰好分完总能量的同时，使每个顶点联盟分到的收益至少达到其诱导子图的能量。原文定理 3.6 给出了所有有限图能量博弈的核非空性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gerardo Arizmendi",
+          "Octavio Arizmendi"
+        ],
+        "locator": "arXiv:2012.14114v2, §3.2, Conjecture 3.10, p. 8. The graph domain and energy are in §§2.1–2.2, p. 2, the core and Shapley formula are in §2.4, p. 4, and the game is in Definition 3.1, p. 5.",
+        "path": "README.md",
+        "prior_credit": "Gerardo Arizmendi and Octavio Arizmendi posed the conjecture in arXiv v1 (28 December 2020), p. 8, and retained it in v2. Example 3.9 computes the Shapley allocation for the three-vertex path, and Example 5.3 gives its core membership. The TrureTuring contributors formally refuted the universal conjecture using the complete bipartite graph K_{2,50} at commit 6c7958c1a9364a81a5d84f1ec67bd3484a2915ea.",
+        "revision": "9b3209b6813b5b49aaa4af5bd07d02691a4c9a3d",
+        "sha256": "2235d88841f6ae53508188eef742c82261e5a15a59669d65f580e9caa4cc0243"
+      },
+      "state": "preparing",
+      "target_digest": "bebbc9cfb49161bfaee5312356b7e9224fcfab45ea3f2b270d7d851524735735"
+    }
+  }
 }

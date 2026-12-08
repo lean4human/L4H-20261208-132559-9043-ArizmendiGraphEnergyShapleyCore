@@ -24,6 +24,30 @@
           "value": "该猜想问，按沙普利规则分配图能量时，能否在恰好分完总能量的同时，使每个顶点联盟分到的收益至少达到其诱导子图的能量。原文定理 3.6 给出了所有有限图能量博弈的核非空性。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes the empty graph and all coalitions, including empty, singleton and grand coalitions. In each Shapley term the natural subtraction agrees with ordinary subtraction because i is outside S.",
+        "correspondence": {
+          "conclusion": "The Shapley vector satisfies every coalition lower bound and the grand coalition equality.",
+          "correspondence": "Induced adjacency spectra and coalition sums are invariant under relabeling. The powerset of vertices other than i preserves the formula, all real weights and every predecessor coalition. The universal proposition uses the resulting vector in both conjuncts of the core definition.",
+          "definitions": "Sections 2.1 and 2.2 give finite simple undirected graphs and adjacency energy with multiplicity. Definition 3.1 uses the induced graph for each coalition. Section 2.4 gives the Shapley formula and Definition 2.7 gives the core.",
+          "hypotheses": "Every finite simple undirected graph is allowed. Fin n represents each finite vertex set by relabeling.",
+          "reviewer": "site-review-mp18kHBdpLI5vOZ2MiOrWmOyiyhYqJR0DM9RZZeUjRg",
+          "scope": "The target is the original universal conjecture for ordinary adjacency energy. Example 3.9 concerns the equality of vertex energy and Shapley allocation. Conjecture 4.6 concerns Schatten extrema over trees.",
+          "source_statement": "Gerardo Arizmendi and Octavio Arizmendi, The Graph Energy Game, arXiv:2012.14114v2, §3.2, Conjecture 3.10, p. 8. “For the energy game, the Shapley value is in the core.”"
+        },
+        "dependencies": "The frozen target uses Mathlib's Hermitian adjacency spectrum, finite sums and finite subsets. The paper supplies §§2.1–2.2, §2.4 and Definition 3.1.",
+        "domains": "Natural vertex counts, finite simple undirected graphs, finite vertex subsets and real payoffs.",
+        "evidence": {
+          "audit_sha256": "09f1341655928db2693ff4ee37d062ac5abb3877f3237eecff1c6153c14bf29e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c3f3005bd5ada926ae7ec4694909a80e573fb5df455261df45fef11de0f290ce"
+        },
+        "nonvacuity": "The domain includes complete bipartite graphs and the conjecture prescribes a specific allocation. The upstream K_{2,50} counterexample violates the core requirements.",
+        "preparer": "site-publication-9b3209b6813b5b49aaa4af5bd07d02691a4c9a3d",
+        "reviewer": "site-review-mp18kHBdpLI5vOZ2MiOrWmOyiyhYqJR0DM9RZZeUjRg",
+        "source_sha256": "2235d88841f6ae53508188eef742c82261e5a15a59669d65f580e9caa4cc0243",
+        "target_digest": "bebbc9cfb49161bfaee5312356b7e9224fcfab45ea3f2b270d7d851524735735"
+      },
       "source": {
         "authors": [
           "Gerardo Arizmendi",
@@ -35,7 +59,7 @@
         "revision": "9b3209b6813b5b49aaa4af5bd07d02691a4c9a3d",
         "sha256": "2235d88841f6ae53508188eef742c82261e5a15a59669d65f580e9caa4cc0243"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bebbc9cfb49161bfaee5312356b7e9224fcfab45ea3f2b270d7d851524735735"
     }
   }
